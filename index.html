@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spill It</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="blob blob-a" aria-hidden="true"></div>
+      <div class="blob blob-b" aria-hidden="true"></div>
+      <div class="blob blob-c" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="sticker-layer" aria-hidden="true"></div>
+
+      <section id="app" class="screen-wrap" aria-live="polite"></section>
+    </main>
+
+    <template id="landing-template">
+      <section class="screen screen--landing active">
+        <div class="card hero-card">
+          <h1>spill it</h1>
+          <p class="subtitle">hey… what’s on your mind?</p>
+          <button class="primary-btn" data-action="go-choice" type="button">
+            start
+          </button>
+        </div>
+      </section>
+    </template>
+
+    <template id="choice-template">
+      <section class="screen screen--choice active">
+        <div class="card choice-card">
+          <h1>what do you need right now?</h1>
+          <div class="choice-grid">
+            <button class="choice-btn" data-action="go-brain" type="button">
+              <span class="choice-emoji" aria-hidden="true">🧠</span>
+              <span class="choice-text">everything feels messy</span>
+            </button>
+
+            <button class="choice-btn" data-action="go-decision" type="button">
+              <span class="choice-emoji" aria-hidden="true">🤔</span>
+              <span class="choice-text">I need to decide something</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="brain-template">
+      <section class="screen screen--brain active">
+        <div class="screen-topbar">
+          <button class="back-btn" data-action="go-choice" type="button">
+            ← back
+          </button>
+        </div>
+        <div class="card brain-card">
+          <h1>okay… just spill it</h1>
+          <textarea
+            class="brain-textarea"
+            data-role="brain-input"
+            aria-label="Brain dump input"
+            placeholder="okay… just spill it"
+          ></textarea>
+          <button class="primary-btn" data-action="done-brain" type="button">
+            done
+          </button>
+        </div>
+      </section>
+    </template>
+
+    <template id="bubbles-template">
+      <section class="screen screen--bubbles active">
+        <div class="card bubble-card">
+          <div class="bubble-topbar">
+            <button class="secondary-btn history-btn" data-action="go-history" type="button">
+              your past few days
+            </button>
+          </div>
+
+          <div class="bubble-header">
+            <h1 class="bubble-title">spill it</h1>
+            <div class="mood-badge" data-role="mood-badge">😐 neutral</div>
+          </div>
+
+          <p class="bubble-focus" data-role="focus-copy" hidden></p>
+          <p class="bubble-support" data-role="support-copy"></p>
+          <p class="bubble-counter" data-role="bubble-count"></p>
+          <p class="bubble-guide">
+            Drag and drop your thoughts into the boxes below to act, decide, or let go.
+          </p>
+
+          <div class="bubble-board">
+            <div class="bubble-field" data-role="bubble-field" aria-label="Thought bubbles"></div>
+
+            <div class="bubble-zones" aria-label="Sort thoughts">
+              <div class="drop-zone drop-zone--act" data-drop-zone="act">
+                <div class="drop-zone__head">
+                  <span class="drop-zone__icon" aria-hidden="true">🔥</span>
+                  <div>
+                    <div class="drop-zone__title">Act</div>
+                    <div class="drop-zone__label">act on this</div>
+                  </div>
+                </div>
+                <div class="drop-zone__stack" data-role="zone-act"></div>
+              </div>
+
+              <div class="drop-zone drop-zone--decide" data-drop-zone="decide">
+                <div class="drop-zone__head">
+                  <span class="drop-zone__icon" aria-hidden="true">🤔</span>
+                  <div>
+                    <div class="drop-zone__title">Decide</div>
+                    <div class="drop-zone__label">decide this</div>
+                  </div>
+                </div>
+                <div class="drop-zone__stack" data-role="zone-decide"></div>
+              </div>
+
+              <div class="drop-zone drop-zone--letgo" data-drop-zone="letgo">
+                <div class="drop-zone__head">
+                  <span class="drop-zone__icon" aria-hidden="true">🌫️</span>
+                  <div>
+                    <div class="drop-zone__title">Let Go</div>
+                    <div class="drop-zone__label">let it go</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bubble-actions">
+            <button class="secondary-btn" data-action="one-thing" type="button">
+              focus bubble 🎯
+            </button>
+            <button class="secondary-btn" data-action="start-over" type="button">
+              start over 🔄
+            </button>
+          </div>
+
+          <div class="bubble-float-note" data-role="float-note" aria-live="polite"></div>
+
+          <div class="bubble-modal" data-role="quick-modal" hidden>
+            <div class="bubble-modal__backdrop" data-action="close-quick-modal" aria-hidden="true"></div>
+            <div class="bubble-modal__sheet" role="dialog" aria-modal="true" aria-label="One thing at a time">
+              <button class="bubble-modal__close" data-action="close-quick-modal" type="button" aria-label="Close modal">
+                ×
+              </button>
+              <p class="bubble-modal__copy" data-role="quick-copy"></p>
+              <div class="bubble-modal__stage" data-role="quick-stage"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="history-template">
+      <section class="screen screen--history active">
+        <div class="card history-card">
+          <div class="history-topbar">
+            <button class="back-btn" data-action="go-bubbles" type="button">
+              ← back
+            </button>
+          </div>
+
+          <div class="history-hero">
+            <h1>your past few days</h1>
+            <p class="history-insight" data-role="history-insight"></p>
+          </div>
+
+          <div class="history-list" data-role="history-list"></div>
+        </div>
+      </section>
+    </template>
+
+    <template id="decision-template">
+      <section class="screen screen--decision active">
+        <div class="card decision-card">
+          <div class="decision-topbar">
+            <button class="back-btn" data-action="back-to-thoughts" type="button">
+              ← back to thoughts
+            </button>
+            <div class="mood-badge" data-role="mood-badge">😐 neutral</div>
+          </div>
+
+          <div class="decision-hero">
+            <h1>let’s figure this out</h1>
+            <p class="decision-topic" data-role="decision-topic"></p>
+          </div>
+
+          <section class="decision-panel" data-step="input">
+            <p class="decision-label">what are your options?</p>
+            <div class="decision-option-input">
+              <input
+                class="decision-input"
+                data-role="decision-input"
+                type="text"
+                placeholder="stay, leave, wait"
+                aria-label="Enter decision options"
+              />
+              <button class="primary-btn decision-add-btn" data-action="decision-add-option" type="button">
+                add
+              </button>
+            </div>
+            <div class="decision-chip-row" data-role="decision-chips"></div>
+            <button class="secondary-btn decision-continue-btn" data-action="decision-start-questions" type="button">
+              start questions
+            </button>
+          </section>
+
+          <section class="decision-panel" data-step="questions" hidden>
+            <p class="decision-progress" data-role="decision-progress"></p>
+            <h2 class="decision-question" data-role="decision-question"></h2>
+            <div class="decision-option-grid" data-role="decision-options"></div>
+          </section>
+
+          <section class="decision-panel" data-step="result" hidden>
+            <p class="decision-result-main">
+              This seems like the option that supports your happiness and growth more…
+            </p>
+            <p class="decision-result-option" data-role="decision-result-option"></p>
+            <p class="decision-result-sub">but take what feels right to you</p>
+            <p class="decision-line" data-role="decision-line"></p>
+
+            <div class="decision-reaction">
+              <p class="decision-label">how do you feel about this?</p>
+              <div class="decision-reaction-row">
+                <button class="secondary-btn" data-action="decision-react" data-reaction="relieved" type="button">
+                  😌 relieved
+                </button>
+                <button class="secondary-btn" data-action="decision-react" data-reaction="unsure" type="button">
+                  😬 unsure
+                </button>
+                <button class="secondary-btn" data-action="decision-react" data-reaction="not right" type="button">
+                  😞 not right
+                </button>
+              </div>
+            </div>
+
+            <button class="secondary-btn decision-back-btn" data-action="back-to-thoughts" type="button">
+              back to thoughts
+            </button>
+          </section>
+        </div>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
